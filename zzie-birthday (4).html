@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Zzie 🤍</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Parisienne&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ========== GLOBAL STYLES ========== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #eee;
+  text-align: center;
+  overflow-x: hidden;
+  cursor: none;
+  position: relative;
+  background: radial-gradient(circle at 20% 20%, #2a003d, #140021, #000010);
+  animation: bgPulse 15s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  0% { background: radial-gradient(circle at 30% 30%, #2a003d, #1b0030, #000010); }
+  100% { background: radial-gradient(circle at 70% 70%, #3b0060, #180028, #000010); }
+}
+
+/* ========== FLOATING HEART CANVAS ========== */
+#loveCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}
+
+/* ========== CONTAINER STYLING ========== */
+section {
+  padding: 70px 20px;
+  margin: 40px auto;
+  max-width: 850px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(255,150,200,0.2);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 1.5s ease both;
+}
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(255,160,210,0.25);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  color: #ffe6f5;
+  background: linear-gradient(90deg, #ff9ab8, #ffcce6, #ffadd9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.soft {
+  font-size: 17px;
+  color: #e3d2de;
+  font-style: italic;
+}
+
+/* ========== IMAGE STYLES ========== */
+.decorated {
+  position: relative;
+  display: inline-block;
+}
+img {
+  max-width: 90%;
+  border-radius: 22px;
+  margin: 25px 0;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 45px rgba(255,180,230,0.35);
+}
+
+/* --- THEMED IMAGE BORDERS --- */
+
+/* 1. Pookie Theme */
+.pookie {
+  border: 6px double #ffb6d5;
+  background: linear-gradient(135deg, #ffe6f3, #fff0f8);
+  box-shadow: 0 0 25px rgba(255,190,230,0.6);
+  border-radius: 25px;
+  padding: 10px;
+  position: relative;
+}
+.pookie::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 25px;
+  background: radial-gradient(circle, rgba(255,182,193,0.2), transparent 70%);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* 2. Diva Theme */
+.diva {
+  border: 4px solid transparent;
+  border-image: linear-gradient(45deg, gold, #ffb3d9, #ffe89e);
+  border-image-slice: 1;
+  box-shadow: 0 0 25px rgba(255,220,170,0.5);
+  background: linear-gradient(160deg, rgba(255,240,250,0.1), rgba(255,230,210,0.05));
+  border-radius: 20px;
+  padding: 10px;
+  position: relative;
+}
+.diva::after {
+  content: '👑';
+  position: absolute;
+  top: -20px;
+  right: 10px;
+  font-size: 28px;
+  opacity: 0.7;
+  animation: floaty 3s infinite ease-in-out;
+}
+
+/* 3. Rajasthani Theme */
+.rajasthani {
+  border: 8px ridge #c45d00;
+  background: linear-gradient(90deg, #ffe5b3, #ffd6a5, #fff0c2);
+  box-shadow: 0 0 15px rgba(255,140,0,0.4);
+  border-radius: 20px;
+  padding: 10px;
+  position: relative;
+}
+.rajasthani::after {
+  content: '🕌';
+  position: absolute;
+  top: -18px;
+  left: 10px;
+  font-size: 24px;
+  opacity: 0.6;
+}
+/* Smaller length for Rajasthani image */
+.rajasthani img {
+  max-height: 350px;
+  width: auto;
+  border-radius: 20px;
+}
+
+/* 4. Love Theme */
+.love {
+  border: 6px solid #ffb6c1;
+  background: linear-gradient(145deg, #ffe6eb, #fff0f5);
+  box-shadow: 0 0 30px rgba(255,105,180,0.5);
+  border-radius: 25px;
+  padding: 10px;
+  position: relative;
+}
+.love::before, .love::after {
+  content: '❤';
+  position: absolute;
+  color: rgba(255,150,180,0.6);
+  animation: floaty 2.5s infinite ease-in-out;
+}
+.love::before { top: -18px; left: 10px; }
+.love::after { bottom: -18px; right: 15px; }
+
+/* 5. Roblox Theme */
+.roblox {
+  border: 6px dashed #ff4655;
+  background: repeating-linear-gradient(45deg, #1c1c1c, #2c0c0c 15px);
+  box-shadow: 0 0 25px rgba(255,70,85,0.6);
+  border-radius: 15px;
+  padding: 10px;
+  position: relative;
+}
+.roblox::after {
+  content: '🎮';
+  position: absolute;
+  top: -20px;
+  right: 10px;
+  font-size: 26px;
+  opacity: 0.6;
+}
+
+/* 6. Art Theme */
+.art {
+  border: 8px solid transparent;
+  border-image: linear-gradient(90deg, #cbaaff, #ffaaff, #ffd6ff);
+  border-image-slice: 1;
+  box-shadow: 0 0 20px rgba(190,120,255,0.4);
+  border-radius: 15px;
+  padding: 10px;
+  position: relative;
+}
+.art::after {
+  content: '🎨';
+  position: absolute;
+  bottom: -18px;
+  left: 15px;
+  font-size: 26px;
+  opacity: 0.7;
+}
+
+/* 7. Free Fire Theme */
+.freefire {
+  border: 4px solid #ff9f00;
+  background: linear-gradient(145deg, #0d0d0d, #1a1a1a);
+  box-shadow: 0 0 30px rgba(255,159,0,0.7), inset 0 0 10px rgba(255,90,0,0.4);
+  border-radius: 15px;
+  padding: 8px;
+  position: relative;
+}
+.freefire::after {
+  content: '🔥';
+  position: absolute;
+  top: -15px;
+  right: 10px;
+  font-size: 26px;
+  opacity: 0.7;
+  animation: flicker 1.5s infinite ease-in-out;
+}
+@keyframes flicker {
+  0%,100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ========== QUOTES ========== */
+.quote {
+  font-size: 18px;
+  max-width: 720px;
+  margin: auto;
+  line-height: 1.9;
+  background: linear-gradient(90deg, #e4b4ff, #ffd6f8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Playfair Display', serif;
+  text-shadow: 0 0 25px rgba(150,70,255,0.15);
+  letter-spacing: 0.3px;
+  transition: transform .3s ease, text-shadow .3s ease;
+}
+.quote:hover {
+  transform: scale(1.02);
+  text-shadow: 0 0 35px rgba(255,170,250,0.35);
+}
+
+/* Final birthday message font customization */
+.quote.heart {
+  font-family: 'Parisienne', cursive;
+  font-size: 28px;
+  line-height: 1.8;
+  background: linear-gradient(90deg, #ffb3e6, #e6caff, #ffd1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 50px rgba(255,180,240,0.4);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  font-size: 14px;
+  color: #c8aecd;
+  padding-bottom: 50px;
+}
+
+/* Floating cursor hearts */
+.heart-float {
+  position: fixed;
+  pointer-events: none;
+  font-size: 20px;
+  color: #ff8fa3;
+  animation: floatUp 1.8s ease-out forwards;
+  text-shadow: 0 0 8px rgba(255,150,160,0.5);
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+}
+@keyframes floaty {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cinematic Floating Hearts Background -->
+<canvas id="loveCanvas"></canvas>
+
+<!-- Background music -->
+<audio id="bg-music" src="music.mp3" autoplay loop muted></audio>
+
+<!-- COVER -->
+<section class="cover">
+  <h1>Happy Birthday, Zzie 🤍</h1>
+  <p class="soft">Some people feel like home… you are mine.</p>
+  <div class="decorated">
+    <img class="pookie" src="https://i.ibb.co/0jJm7RDh/IMG-20260117-185733-838.jpg" alt="Pookie Image">
+  </div>
+</section>
+
+<!-- BEAUTY -->
+<section>
+  <div class="decorated">
+    <img class="diva" src="https://i.ibb.co/CK47X8Zp/IMG-20260117-185737-836.jpg" alt="Diva Image">
+  </div>
+  <p class="quote">You don’t try to be beautiful.<br>You just are — in the quietest way.</p>
+</section>
+
+<!-- EMOTIONAL -->
+<section>
+  <div class="decorated">
+    <img class="rajasthani" src="https://i.ibb.co/prRZMpS5/IMG-20260117-185708-741.jpg" alt="Rajasthani Image">
+  </div>
+  <p class="quote">
+    Zzie,<br><br>
+    Loving you didn’t change my life,<br>
+    <b>you made it more beautiful than before.</b><br><br>
+    You softened my days,<br>
+    calmed my chaos,<br>
+    and made simple moments feel special.<br><br>
+    You are not just someone I love —<br>
+    you are someone I feel strong with.
+  </p>
+</section>
+
+<!-- CUTE -->
+<section>
+  <div class="decorated">
+    <img class="love" src="https://i.ibb.co/ycPx8BYn/IMG-20260117-185624-540.jpg" alt="Love Image">
+  </div>
+  <p class="quote">
+    You’re cute without trying.<br>
+    Strong without showing.<br>
+    And somehow…<br>
+    <b>everything feels lighter with you around.</b>
+  </p>
+</section>
+
+<!-- US -->
+<section>
+  <div class="decorated">
+    <img class="roblox" src="https://i.ibb.co/cKBk7yjw/IMG-20260117-185542-071.jpg" alt="Roblox Image">
+  </div>
+  <p class="quote">Even in pixels,<br>I choose you every time 🤍</p>
+</section>
+
+<!-- TRADITIONAL -->
+<section>
+  <div class="decorated">
+    <img class="art" src="https://i.ibb.co/1YmwrxF6/IMG-20260117-211548-300.jpg" alt="Art Image">
+  </div>
+  <div class="decorated">
+    <img class="freefire" src="https://i.ibb.co/b5rqmNKw/IMG-20260117-211915-383.jpg" alt="Freefire Image">
+  </div>
+  <p class="quote">
+    Grace looks different on everyone.<br><br>
+    On you,<br>
+    <b>it feels effortless.</b>
+  </p>
+</section>
+
+<!-- FINAL -->
+<section>
+  <p class="quote heart">
+    On your birthday, Zzie,<br><br>
+    I’m grateful for you.<br>
+    For your presence.<br>
+    For your heart.<br>
+    For how you made things <i>more beautiful than before</i>.<br><br>
+    <b>Happy Birthday, my favourite feeling 🤍</b>
+  </p>
+</section>
+
+<div class="footer">
+  Made with love By Your Ammie 🤍
+</div>
+
+<!-- Scripts -->
+<script>
+// Realistic glowing heart animation
+const canvas = document.getElementById("loveCanvas");
+const ctx = canvas.getContext("2d");
+let hearts = [];
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+class Heart {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = canvas.height + 20;
+    this.size = 8 + Math.random() * 18;
+    this.speed = 0.5 + Math.random() * 1;
+    this.alpha = 0.1 + Math.random() * 0.4;
+    this.color = `hsla(${280 + Math.random()*40}, 80%, 70%, ${this.alpha})`;
+  }
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.scale(this.size/50, this.size/50);
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.bezierCurveTo(25,-25,50,10,0,50);
+    ctx.bezierCurveTo(-50,10,-25,-25,0,0);
+    ctx.closePath();
+    ctx.fillStyle = this.color;
+    ctx.shadowColor = this.color;
+    ctx.shadowBlur = 20;
+    ctx.fill();
+    ctx.restore();
+  }
+  update() {
+    this.y -= this.speed;
+    if (this.y < -60) this.y = canvas.height + 30;
+    this.draw();
+  }
+}
+for (let i=0;i<40;i++){ hearts.push(new Heart()); }
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  hearts.forEach(h=>h.update());
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Cursor floating hearts
+document.addEventListener('mousemove', (e) => {
+  const heart = document.createElement('div');
+  heart.className = 'heart-float';
+  heart.textContent = '💖';
+  heart.style.left = e.pageX + 'px';
+  heart.style.top = e.pageY + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 1800);
+});
+
+window.addEventListener('click', () => {
+  const audio = document.getElementById('bg-music');
+  audio.muted = false;
+  audio.volume = 0.4;
+});
+</script>
+
+</body>
+</html>
